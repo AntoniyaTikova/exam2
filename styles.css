@@ -14,6 +14,7 @@ html, body {
   width: 100%;
   height: 100%;
   margin: 0;
+  min-height: 100%;
   overflow: hidden;
   background: #17191f;
   font-family: "Segoe UI", Arial, sans-serif;
@@ -21,10 +22,11 @@ html, body {
 }
 
 .app {
-  width: 870px;
-  height: 510px;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
   display: grid;
-  grid-template-columns: 240px 630px;
+  grid-template-columns: clamp(220px, 27vw, 240px) minmax(0, 1fr);
   background: var(--workspace);
   overflow: hidden;
 }
@@ -32,7 +34,7 @@ html, body {
 .sidebar {
   background: #1b1d23;
   border-right: 1px solid #11141a;
-  height: 510px;
+  height: 100%;
   position: relative;
   z-index: 2;
 }
@@ -141,15 +143,17 @@ html, body {
 }
 
 .workspace {
-  height: 510px;
+  min-width: 0;
+  height: 100%;
   background: #1d2432;
   position: relative;
 }
 .top-spacer { height: 54px; background: #20273a; border-bottom: 1px solid #20273a; }
 
 .content {
-  height: 456px;
+  height: calc(100% - 54px);
   position: relative;
+  overflow: auto;
   background:
     repeating-linear-gradient(90deg, transparent 0, transparent 45px, rgba(133,144,164,.10) 46px),
     repeating-linear-gradient(0deg, transparent 0, transparent 18px, rgba(133,144,164,.09) 19px),
@@ -160,7 +164,7 @@ html, body {
   position: absolute;
   left: 23px;
   top: 0;
-  width: 405px;
+  width: min(405px, calc(100% - 245px));
   height: 305px;
   background: transparent;
 }
@@ -169,12 +173,13 @@ html, body {
   left: 0;
   top: 0;
   width: 355px;
+  max-width: 100%;
   height: 264px;
   background: transparent;
   border-left: 1px solid rgba(210,217,230,.19);
   border-bottom: 1px solid rgba(210,217,230,.19);
 }
-.chart-row { position: absolute; left: 0; width: 355px; height: 36px; }
+.chart-row { position: absolute; left: 0; width: 355px; max-width: 100%; height: 36px; }
 .chart-row .bar { position: absolute; height: 34px; background: #8798ae; opacity: .96; }
 .bar-label { position: absolute; left: 3px; top: 11px; color: #dfe5ee; font-size: 8px; font-weight: 700; }
 .row-prospect { top: 3px; }
@@ -210,6 +215,7 @@ html, body {
   left: 1px;
   bottom: 35px;
   width: 354px;
+  max-width: calc(100% - 1px);
   display: flex;
   justify-content: space-between;
   color: #e8ebf1;
@@ -251,7 +257,8 @@ html, body {
   position: absolute;
   left: 17px;
   top: 312px;
-  width: 580px;
+  right: 17px;
+  max-width: 580px;
   height: 150px;
 }
 .slider-block {
@@ -266,7 +273,7 @@ html, body {
 .slider-label { display: block; margin-bottom: 12px; }
 .slider-block input {
   appearance: none;
-  width: 580px;
+  width: 100%;
   height: 9px;
   border-radius: 8px;
   background: #2f78b8;
@@ -286,3 +293,129 @@ html, body {
 .slider-block input::-moz-range-track { height: 9px; border-radius: 8px; background: #2f78b8; }
 .slider-block input::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: #fff; }
 .slider-value { position: absolute; right: 0; top: 19px; color: #e8ebf0; font-size: 9px; }
+
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .controls {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .select, .date-wrap, .money-wrap {
+    width: 192px;
+  }
+
+  .chart-card {
+    width: calc(100% - 225px);
+  }
+
+  .metrics {
+    right: 10px;
+  }
+}
+
+@media (max-width: 720px) {
+  html, body {
+    height: auto;
+    min-height: 100%;
+    overflow: auto;
+  }
+
+  .app {
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .sidebar {
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid #11141a;
+  }
+
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 192px));
+    gap: 14px 18px;
+    justify-content: center;
+    padding: 12px 14px 18px;
+  }
+
+  .select, .date-wrap, .money-wrap {
+    width: 100%;
+  }
+
+  .workspace {
+    min-height: 680px;
+  }
+
+  .content {
+    min-height: 626px;
+  }
+
+  .chart-card {
+    left: 12px;
+    width: calc(100% - 205px);
+  }
+
+  .chart {
+    width: 355px;
+  }
+
+  .metrics {
+    width: 180px;
+  }
+
+  .sliders {
+    right: 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .brand {
+    justify-content: center;
+  }
+
+  .controls {
+    grid-template-columns: minmax(0, 240px);
+  }
+
+  .workspace {
+    min-height: 980px;
+  }
+
+  .content {
+    min-height: 926px;
+  }
+
+  .chart-card {
+    width: calc(100% - 24px);
+  }
+
+  .metrics {
+    top: 310px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+
+  .metric {
+    height: 78px;
+  }
+
+  .track {
+    width: 100%;
+  }
+
+  .sliders {
+    top: 570px;
+    left: 12px;
+    right: 12px;
+  }
+}
