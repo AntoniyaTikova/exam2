@@ -1,1 +1,1 @@
-Exam projeit
+Exam project
