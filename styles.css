@@ -20,11 +20,17 @@ html, body {
   color: #eef2f8;
 }
 
+body {
+  display: grid;
+  place-items: center;
+}
+
 .app {
-  width: 870px;
+  width: calc(100vw - 400px);
+  max-width: 1520px;
   height: 510px;
   display: grid;
-  grid-template-columns: 240px 630px;
+  grid-template-columns: 240px minmax(0, 1fr);
   background: var(--workspace);
   overflow: hidden;
 }
@@ -286,3 +292,21 @@ html, body {
 .slider-block input::-moz-range-track { height: 9px; border-radius: 8px; background: #2f78b8; }
 .slider-block input::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: #fff; }
 .slider-value { position: absolute; right: 0; top: 19px; color: #e8ebf0; font-size: 9px; }
+
+@media (max-width: 1200px) {
+  .app {
+    width: calc(100vw - 300px);
+  }
+}
+
+@media (max-width: 1000px) {
+  body {
+    overflow: auto;
+  }
+
+  .app {
+    width: calc(100vw - 32px);
+    height: auto;
+    min-height: 510px;
+  }
+}
