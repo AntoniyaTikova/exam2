@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lead Predictor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>LeadPredictor</span>
+      </div>
+
+      <section class="controls">
+        <label class="field">
+          <span class="field-label">Language</span>
+          <button class="select" type="button"><span class="flag">🇺🇸</span> English <span class="chevron">⌄</span></button>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Currency</span>
+          <button class="select" type="button"><span class="currency-symbol">$</span> US Dollar <span class="chevron">⌄</span></button>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Campaign Start</span>
+          <div class="date-wrap">
+            <input type="text" value="08-May-2026" aria-label="Campaign start">
+            <span class="calendar" aria-hidden="true"></span>
+          </div>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Campaign End</span>
+          <div class="date-wrap">
+            <input type="text" value="04-Nov-2026" aria-label="Campaign end">
+            <span class="calendar" aria-hidden="true"></span>
+          </div>
+        </label>
+
+        <label class="field money-field">
+          <span class="field-label">Total Revenue</span>
+          <div class="money-wrap"><span>$</span><input id="revenue" type="number" value="10000" aria-label="Total revenue"></div>
+        </label>
+
+        <label class="field money-field">
+          <span class="field-label">Avg. Order Value</span>
+          <div class="money-wrap"><span>$</span><input id="orderValue" type="number" value="1000" aria-label="Average order value"></div>
+        </label>
+      </section>
+    </aside>
+
+    <section class="workspace">
+      <div class="top-spacer"></div>
+      <section class="content">
+        <div class="chart-card">
+          <div class="chart" aria-label="Prospects, leads and customers funnel">
+            <div class="chart-row row-prospect">
+              <div class="bar"><span class="bar-label">1</span></div>
+            </div>
+            <div class="chart-row row-lead">
+              <div class="bar"><span class="bar-label">2</span></div>
+            </div>
+            <div class="chart-row row-customer">
+              <div class="bar"><span class="bar-label">3</span></div>
+            </div>
+            <div class="chart-row row-four">
+              <div class="bar"><span class="bar-label">4</span></div>
+            </div>
+            <div class="chart-row row-five">
+              <div class="bar"><span class="bar-label">5</span></div>
+            </div>
+            <div class="chart-row row-six">
+              <div class="bar"><span class="bar-label">6</span></div>
+            </div>
+            <div class="chart-callout">Month 4's<br>Prospects: 63<br>Leads: 13<br>Customers: 5</div>
+          </div>
+          <div class="axis">
+            <span>0 people</span><span>30 people</span><span>60 people</span><span>90 people</span><span>120 people</span><span>150 people</span>
+          </div>
+        </div>
+
+        <div class="metrics">
+          <article class="metric metric-blue">
+            <div class="metric-head"><span class="metric-icon">▰</span><strong>Prospects</strong><b>100%</b></div>
+            <div class="metric-value" id="prospectsValue">125</div>
+            <div class="track"><div class="fill" id="prospectsFill" style="width:100%"></div></div>
+          </article>
+          <article class="metric metric-gray">
+            <div class="metric-head"><span class="metric-icon person">●</span><strong>Leads</strong><b id="leadsPercent">20%</b></div>
+            <div class="metric-value" id="leadsValue">25</div>
+            <div class="track"><div class="fill" id="leadsFill" style="width:20%"></div></div>
+          </article>
+          <article class="metric metric-blue">
+            <div class="metric-head"><span class="metric-icon person">●</span><strong>Customers</strong><b id="customersPercent">8%</b></div>
+            <div class="metric-value" id="customersValue">10</div>
+            <div class="track"><div class="fill" id="customersFill" style="width:8%"></div></div>
+          </article>
+        </div>
+
+        <div class="sliders">
+          <label class="slider-block">
+            <span class="slider-label">Lead Response Rate</span>
+            <input id="leadRate" type="range" min="1" max="100" value="40">
+            <span class="slider-value" id="leadRateValue">40.00%</span>
+          </label>
+          <label class="slider-block">
+            <span class="slider-label">Prospect Response Rate</span>
+            <input id="prospectRate" type="range" min="1" max="100" value="20">
+            <span class="slider-value" id="prospectRateValue">20.00%</span>
+          </label>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
