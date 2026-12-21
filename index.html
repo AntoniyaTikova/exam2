@@ -20,10 +20,19 @@
           <button class="select" type="button"><span class="flag">🇺🇸</span> English <span class="chevron">⌄</span></button>
         </label>
 
-        <label class="field">
+        <div class="field currency-field">
           <span class="field-label">Currency</span>
-          <button class="select" type="button"><span class="currency-symbol">$</span> US Dollar <span class="chevron">⌄</span></button>
-        </label>
+          <button class="select" id="currencyButton" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <span class="currency-symbol" id="currencySymbol">$</span>
+            <span id="currencyName">US Dollar</span>
+            <span class="chevron">⌄</span>
+          </button>
+          <div class="currency-menu" id="currencyMenu" role="listbox" aria-label="Currency">
+            <button type="button" role="option" data-currency="USD" aria-selected="true"><span>$</span> US Dollar</button>
+            <button type="button" role="option" data-currency="EUR" aria-selected="false"><span>€</span> Euro</button>
+            <button type="button" role="option" data-currency="BGN" aria-selected="false"><span>лв</span> Bulgarian Lev</button>
+          </div>
+        </div>
 
         <label class="field">
           <span class="field-label">Campaign Start</span>
