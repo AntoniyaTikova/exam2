@@ -15,18 +15,26 @@
       </div>
 
       <section class="controls">
-        <label class="field">
-          <span class="field-label">Language</span>
-          <button class="select" type="button"><span class="flag">🇺🇸</span> English <span class="chevron">⌄</span></button>
-        </label>
+        <div class="field language-field">
+          <span class="field-label" data-i18n="language">Language</span>
+          <button class="select" id="languageButton" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <span class="flag" id="languageFlag">🇺🇸</span>
+            <span id="languageName">English</span>
+            <span class="chevron">⌄</span>
+          </button>
+          <div class="language-menu" id="languageMenu" role="listbox" aria-label="Language">
+            <button type="button" role="option" data-language="en" aria-selected="true"><span>🇺🇸</span> English</button>
+            <button type="button" role="option" data-language="bg" aria-selected="false"><span>🇧🇬</span> Български</button>
+          </div>
+        </div>
 
         <label class="field">
-          <span class="field-label">Currency</span>
+          <span class="field-label" data-i18n="currency">Currency</span>
           <button class="select" type="button"><span class="currency-symbol">$</span> US Dollar <span class="chevron">⌄</span></button>
         </label>
 
         <label class="field">
-          <span class="field-label">Campaign Start</span>
+          <span class="field-label" data-i18n="campaignStart">Campaign Start</span>
           <div class="date-wrap">
             <input type="text" value="08-May-2026" aria-label="Campaign start">
             <span class="calendar" aria-hidden="true"></span>
@@ -34,7 +42,7 @@
         </label>
 
         <label class="field">
-          <span class="field-label">Campaign End</span>
+          <span class="field-label" data-i18n="campaignEnd">Campaign End</span>
           <div class="date-wrap">
             <input type="text" value="04-Nov-2026" aria-label="Campaign end">
             <span class="calendar" aria-hidden="true"></span>
@@ -42,12 +50,12 @@
         </label>
 
         <label class="field money-field">
-          <span class="field-label">Total Revenue</span>
+          <span class="field-label" data-i18n="totalRevenue">Total Revenue</span>
           <div class="money-wrap"><span>$</span><input id="revenue" type="number" value="10000" aria-label="Total revenue"></div>
         </label>
 
         <label class="field money-field">
-          <span class="field-label">Avg. Order Value</span>
+          <span class="field-label" data-i18n="averageOrder">Avg. Order Value</span>
           <div class="money-wrap"><span>$</span><input id="orderValue" type="number" value="1000" aria-label="Average order value"></div>
         </label>
       </section>
@@ -76,26 +84,26 @@
             <div class="chart-row row-six">
               <div class="bar"><span class="bar-label">6</span></div>
             </div>
-            <div class="chart-callout">Month 4's<br>Prospects: 63<br>Leads: 13<br>Customers: 5</div>
+            <div class="chart-callout" id="chartCallout">Month 4's<br>Prospects: 63<br>Leads: 13<br>Customers: 5</div>
           </div>
           <div class="axis">
-            <span>0 people</span><span>30 people</span><span>60 people</span><span>90 people</span><span>120 people</span><span>150 people</span>
+            <span data-i18n-axis="0">0 people</span><span data-i18n-axis="30">30 people</span><span data-i18n-axis="60">60 people</span><span data-i18n-axis="90">90 people</span><span data-i18n-axis="120">120 people</span><span data-i18n-axis="150">150 people</span>
           </div>
         </div>
 
         <div class="metrics">
           <article class="metric metric-blue">
-            <div class="metric-head"><span class="metric-icon">▰</span><strong>Prospects</strong><b>100%</b></div>
+            <div class="metric-head"><span class="metric-icon">▰</span><strong data-i18n="prospects">Prospects</strong><b>100%</b></div>
             <div class="metric-value" id="prospectsValue">125</div>
             <div class="track"><div class="fill" id="prospectsFill" style="width:100%"></div></div>
           </article>
           <article class="metric metric-gray">
-            <div class="metric-head"><span class="metric-icon person">●</span><strong>Leads</strong><b id="leadsPercent">20%</b></div>
+            <div class="metric-head"><span class="metric-icon person">●</span><strong data-i18n="leads">Leads</strong><b id="leadsPercent">20%</b></div>
             <div class="metric-value" id="leadsValue">25</div>
             <div class="track"><div class="fill" id="leadsFill" style="width:20%"></div></div>
           </article>
           <article class="metric metric-blue">
-            <div class="metric-head"><span class="metric-icon person">●</span><strong>Customers</strong><b id="customersPercent">8%</b></div>
+            <div class="metric-head"><span class="metric-icon person">●</span><strong data-i18n="customers">Customers</strong><b id="customersPercent">8%</b></div>
             <div class="metric-value" id="customersValue">10</div>
             <div class="track"><div class="fill" id="customersFill" style="width:8%"></div></div>
           </article>
@@ -103,12 +111,12 @@
 
         <div class="sliders">
           <label class="slider-block">
-            <span class="slider-label">Lead Response Rate</span>
+            <span class="slider-label" data-i18n="leadRate">Lead Response Rate</span>
             <input id="leadRate" type="range" min="1" max="100" value="40">
             <span class="slider-value" id="leadRateValue">40.00%</span>
           </label>
           <label class="slider-block">
-            <span class="slider-label">Prospect Response Rate</span>
+            <span class="slider-label" data-i18n="prospectRate">Prospect Response Rate</span>
             <input id="prospectRate" type="range" min="1" max="100" value="20">
             <span class="slider-value" id="prospectRateValue">20.00%</span>
           </label>
